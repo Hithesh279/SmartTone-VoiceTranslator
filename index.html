@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTone - Premium AI Voice Translator</title>
+    
+    <!-- Meta tags for premium styling and SEO -->
+    <meta name="description" content="Translate your voice seamlessly between English, Hindi, Tamil, and Telugu with SmartTone. Featuring high-fidelity speech-to-text, natural voice synthesis, and premium AI-powered translation.">
+    <meta name="theme-color" content="#0d0e15">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons (loaded via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Premium Backdrop Spotlights -->
+    <div class="spotlight spotlight-1"></div>
+    <div class="spotlight spotlight-2"></div>
+    <div class="spotlight spotlight-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header animate-fade-in">
+            <div class="logo-area">
+                <div class="logo-icon-wrapper">
+                    <i data-lucide="sparkles" class="logo-icon"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">SmartTone</span>
+                    <span class="logo-subtitle">AI VOICE TRANSLATOR</span>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button id="btn-theme-toggle" class="header-btn" title="Toggle Light/Dark Theme">
+                    <i data-lucide="sun" id="theme-toggle-icon"></i>
+                    <span id="theme-toggle-text">Light Mode</span>
+                </button>
+                <button id="btn-settings-toggle" class="header-btn" title="AI Settings">
+                    <i data-lucide="settings"></i>
+                    <span>Config</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="translator-workspace">
+            
+            <!-- TRANSLATOR TERMINAL PANEL -->
+            <div class="terminal-grid animate-slide-up">
+                
+                <!-- Input Panel -->
+                <div class="glass-panel panel-input" id="panel-source">
+                    <div class="panel-header">
+                        <div class="lang-selector-wrapper">
+                            <span class="badge">FROM</span>
+                            <select id="select-source-lang" class="custom-select">
+                                <option value="en-US" data-icon="🇬🇧" selected>English (US)</option>
+                                <option value="hi-IN" data-icon="🇮🇳">Hindi (हिन्दी)</option>
+                                <option value="ta-IN" data-icon="🇮🇳">Tamil (தமிழ்)</option>
+                                <option value="te-IN" data-icon="🇮🇳">Telugu (తెలుగు)</option>
+                                <option value="kn-IN" data-icon="🇮🇳">Kannada (ಕನ್ನಡ)</option>
+                            </select>
+                            <button id="btn-preview-source" class="action-btn-sm btn-preview" title="Listen to Voice Preview">
+                                <i data-lucide="play"></i>
+                            </button>
+                        </div>
+                        <button id="btn-clear-source" class="action-btn-sm" title="Clear Text">
+                            <i data-lucide="trash-2"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="textarea-container">
+                        <textarea id="source-text" placeholder="Click the Microphone and start speaking, or type here..."></textarea>
+                        <div class="listening-overlay" id="listening-overlay">
+                            <div class="wave-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span class="listening-status">SmartTone is listening to you...</span>
+                        </div>
+                    </div>
+
+                    <div class="panel-footer">
+                        <div class="word-counter"><span id="source-count">0</span> characters</div>
+                        <button id="btn-listen-source" class="action-btn-sm" title="Listen to input text">
+                            <i data-lucide="volume-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Central Control Hub (Microphone Ring) -->
+                <div class="mic-hub">
+                    <div class="mic-ring-outer">
+                        <div class="mic-ring-inner">
+                            <button id="btn-mic" class="mic-btn" aria-label="Start Voice Recording">
+                                <div class="mic-icon-wrapper">
+                                    <i data-lucide="mic" class="mic-icon"></i>
+                                    <i data-lucide="square" class="mic-icon-off hidden"></i>
+                                </div>
+                                <div class="pulsing-halo"></div>
+                            </button>
+                        </div>
+                    </div>
+                    <span class="mic-tip" id="mic-tip">TAP TO SPEAK</span>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="glass-panel panel-output" id="panel-target">
+                    <div class="panel-header">
+                        <div class="lang-selector-wrapper">
+                            <span class="badge badge-accent">TO</span>
+                            <select id="select-target-lang" class="custom-select">
+                                <option value="en-US" data-icon="🇬🇧">English (US)</option>
+                                <option value="hi-IN" data-icon="🇮🇳" selected>Hindi (हिन्दी)</option>
+                                <option value="ta-IN" data-icon="🇮🇳">Tamil (தமிழ்)</option>
+                                <option value="te-IN" data-icon="🇮🇳">Telugu (తెలుగు)</option>
+                                <option value="kn-IN" data-icon="🇮🇳">Kannada (ಕನ್ನಡ)</option>
+                            </select>
+                            <button id="btn-preview-target" class="action-btn-sm btn-preview" title="Listen to Voice Preview">
+                                <i data-lucide="play"></i>
+                            </button>
+                        </div>
+                        <div class="actions-group">
+                            <button id="btn-copy-translation" class="action-btn-sm" title="Copy Translation">
+                                <i data-lucide="copy"></i>
+                            </button>
+                            <button id="btn-share-translation" class="action-btn-sm" title="Share Translation">
+                                <i data-lucide="share-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="textarea-container">
+                        <textarea id="target-text" readonly placeholder="Translation will appear here..."></textarea>
+                        <div class="loading-overlay" id="loading-overlay">
+                            <div class="futuristic-spinner"></div>
+                            <span class="loading-status">Translating via SmartTone AI...</span>
+                        </div>
+                    </div>
+
+                    <div class="panel-footer">
+                        <div class="translation-mode-indicator">
+                            <i data-lucide="cpu" id="mode-icon"></i>
+                            <span id="mode-text">Standard Translate</span>
+                        </div>
+                        <button id="btn-speak-translation" class="btn-play-voice active" title="Speak translation">
+                            <i data-lucide="volume-2" class="play-icon"></i>
+                            <span>SPEAK</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SETTINGS DRAWER / DRAWER PANEL -->
+            <div class="settings-drawer" id="settings-drawer">
+                <div class="drawer-header">
+                    <h3><i data-lucide="sliders" class="header-icon"></i> Voice & AI Config</h3>
+                    <button id="btn-settings-close" class="close-btn"><i data-lucide="x"></i></button>
+                </div>
+                <div class="drawer-body">
+                    
+                    <!-- Translator AI Engine Select -->
+                    <div class="setting-group">
+                        <label class="setting-label">
+                            <span>Translation Engine</span>
+                            <span class="badge-pill" id="engine-badge">Standard</span>
+                        </label>
+                        <div class="toggle-switch-wrapper">
+                            <span>MyMemory API (Free)</span>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-ai-engine">
+                                <span class="slider round"></span>
+                            </label>
+                            <span>Gemini AI (Premium)</span>
+                        </div>
+                    </div>
+
+                    <!-- Gemini API Key Input -->
+                    <div class="setting-group hidden" id="gemini-key-container">
+                        <label for="gemini-api-key" class="setting-label">Gemini API Key</label>
+                        <div class="input-with-icon">
+                            <i data-lucide="key" class="input-icon"></i>
+                            <input type="password" id="gemini-api-key" placeholder="Enter your gemini-api-key...">
+                            <button id="btn-toggle-key-visibility" class="visibility-btn" title="Toggle visibility">
+                                <i data-lucide="eye"></i>
+                            </button>
+                        </div>
+                        <span class="input-help">Your key is stored securely in your local browser storage. Get a key from Google AI Studio.</span>
+                    </div>
+
+                    <hr class="drawer-divider">
+
+                    <!-- Text to Speech Settings -->
+                    <div class="setting-group">
+                        <label class="setting-label">Target TTS Voice Selection</label>
+                        <div class="select-wrapper">
+                            <i data-lucide="speech" class="input-icon"></i>
+                            <select id="select-tts-voice" class="custom-select full-width">
+                                <option value="default">System Default Voice</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <label class="setting-label">
+                            <span>Voice Speed (Rate)</span>
+                            <span class="value-display" id="val-speed">1.0x</span>
+                        </label>
+                        <div class="range-slider-wrapper">
+                            <i data-lucide="turtle" class="slider-icon-left"></i>
+                            <input type="range" id="slider-speed" min="0.5" max="2.0" step="0.1" value="1.0" class="custom-range">
+                            <i data-lucide="rabbit" class="slider-icon-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <label class="setting-label">
+                            <span>Voice Pitch</span>
+                            <span class="value-display" id="val-pitch">1.0</span>
+                        </label>
+                        <div class="range-slider-wrapper">
+                            <i data-lucide="music-4" class="slider-icon-left"></i>
+                            <input type="range" id="slider-pitch" min="0.5" max="1.5" step="0.1" value="1.0" class="custom-range">
+                            <i data-lucide="music-2" class="slider-icon-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <div class="checkbox-wrapper">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="checkbox-autoplay" checked>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">Autoplay Translated Speech</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="drawer-overlay" id="drawer-overlay"></div>
+
+            <!-- HISTORY SECTION -->
+            <section class="history-section animate-slide-up delay-1">
+                <div class="section-header">
+                    <h2><i data-lucide="history"></i> Translation Log</h2>
+                    <button id="btn-clear-history" class="text-btn" title="Wipe History">
+                        <i data-lucide="trash"></i>
+                        <span>Clear Log</span>
+                    </button>
+                </div>
+                
+                <div class="history-list" id="history-list">
+                    <!-- History cards will be rendered dynamically here -->
+                    <div class="history-empty" id="history-empty">
+                        <i data-lucide="folder-open" class="empty-icon"></i>
+                        <p>No recent translations yet. Try speaking to record some!</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Live Status Bar -->
+        <footer class="app-footer">
+            <div class="status-indicator">
+                <span class="indicator-dot active" id="status-dot"></span>
+                <span class="status-msg" id="status-msg">SmartTone Ready</span>
+            </div>
+            <div class="dev-credits">
+                <span>Designed with Visual Excellence</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i data-lucide="info" class="toast-icon"></i>
+        <span id="toast-message">Message</span>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
